@@ -1,0 +1,40 @@
+=== Scénario A - Profil complet, trois fichiers ===
+Avant l'incident   : {'disponibles': 3, 'indisponibles': 0, 'tentatives': 0, 'blocages réels': 0}
+Après blocage      : {'disponibles': 0, 'indisponibles': 3, 'tentatives': 3, 'blocages réels': 3}
+Après restauration : {'disponibles': 3, 'indisponibles': 0, 'tentatives': 3, 'blocages réels': 3}
+N°   Heure                    Action        Identifiant   Avant       Après       Indis. Résultat
+E01  2026-12-24 21:15:02.660  LECTURE       identifiants  -           -           0      2 entrée(s) traitée(s)
+E02  2026-12-24 21:15:02.660  LECTURE       cookies       -           -           0      3 entrée(s) traitée(s)
+E03  2026-12-24 21:15:02.660  LECTURE       historique    -           -           0      4 entrée(s) traitée(s)
+E04  2026-12-24 21:15:02.660  BLOCAGE       F01           disponible  bloqué      1      changement d'état
+E05  2026-12-24 21:15:02.660  BLOCAGE       F02           disponible  bloqué      2      changement d'état
+E06  2026-12-24 21:15:02.660  BLOCAGE       F03           disponible  bloqué      3      changement d'état
+E07  2026-12-24 21:15:02.660  RESTAURATION  F01           bloqué      disponible  2      retour à l'état initial
+E08  2026-12-24 21:15:02.660  RESTAURATION  F02           bloqué      disponible  1      retour à l'état initial
+E09  2026-12-24 21:15:02.660  RESTAURATION  F03           bloqué      disponible  0      retour à l'état initial
+E10  2026-12-24 21:15:02.660  VERIFICATION  registre      -           -           0      registre identique à l'état initial
+
+=== Scénario B - Catégorie « cookies » absente ===
+Avant l'incident   : {'disponibles': 2, 'indisponibles': 0, 'tentatives': 0, 'blocages réels': 0}
+Après blocage      : {'disponibles': 0, 'indisponibles': 2, 'tentatives': 2, 'blocages réels': 2}
+Après restauration : {'disponibles': 2, 'indisponibles': 0, 'tentatives': 2, 'blocages réels': 2}
+N°   Heure                    Action        Identifiant   Avant       Après       Indis. Résultat
+E01  2026-12-24 21:15:02.660  LECTURE       identifiants  -           -           0      1 entrée(s) traitée(s)
+E02  2026-12-24 21:15:02.660  LECTURE       cookies       -           -           0      catégorie absente, 0 entrée traitée
+E03  2026-12-24 21:15:02.660  LECTURE       historique    -           -           0      2 entrée(s) traitée(s)
+E04  2026-12-24 21:15:02.660  BLOCAGE       F01           disponible  bloqué      1      changement d'état
+E05  2026-12-24 21:15:02.660  BLOCAGE       F02           disponible  bloqué      2      changement d'état
+E06  2026-12-24 21:15:02.660  RESTAURATION  F01           bloqué      disponible  1      retour à l'état initial
+E07  2026-12-24 21:15:02.660  RESTAURATION  F02           bloqué      disponible  0      retour à l'état initial
+E08  2026-12-24 21:15:02.660  VERIFICATION  registre      -           -           0      registre identique à l'état initial
+
+=== Scénario C - F01 bloqué deux fois puis restauré ===
+Avant l'incident   : {'disponibles': 1, 'indisponibles': 0, 'tentatives': 0, 'blocages réels': 0}
+Après blocage      : {'disponibles': 0, 'indisponibles': 1, 'tentatives': 2, 'blocages réels': 1}
+Après restauration : {'disponibles': 1, 'indisponibles': 0, 'tentatives': 2, 'blocages réels': 1}
+N°   Heure                    Action        Identifiant   Avant       Après       Indis. Résultat
+E01  2026-12-24 21:15:02.660  BLOCAGE       F01           disponible  bloqué      1      changement d'état
+E02  2026-12-24 21:15:02.660  BLOCAGE       F01           bloqué      bloqué      1      déjà bloqué, aucun changement
+E03  2026-12-24 21:15:02.660  RESTAURATION  F01           bloqué      disponible  0      retour à l'état initial
+E04  2026-12-24 21:15:02.660  VERIFICATION  registre      -           -           0      registre identique à l'état initial
+
